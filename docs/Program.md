@@ -15,6 +15,8 @@
 | `IGoogleDriveService` | Scoped | Reads files and folders from Google Drive. |
 | `IDriveSyncService` | Scoped | Syncs Google Drive with the database. |
 | `ISearchService` | Scoped | Searches indexed documents by meaning. |
+| `Google.GenAI.Client` | Singleton | Google Gen AI SDK client for Gemini. Created on first use, so the app starts without an API key. Reads the key from the `GEMINI_API_KEY` environment variable. |
+| `IGeminiService` | Scoped | Asks Gemini to answer a question from the documents found by search. |
 
 ## Configuration
 
@@ -24,6 +26,8 @@
 | `Ollama:Endpoint` | `http://localhost:11434` | Ollama server URL. |
 | `Ollama:Model` | `nomic-embed-text` | Ollama embedding model. |
 | `GoogleDrive:CredentialsPath` | none (required) | Path to the service account JSON key file. Set to `google-credentials.json` in `appsettings.Development.json`. |
+| `Gemini:Model` | `gemini-3.8-flash` | Gemini model used to answer questions. Read by `GeminiService`. |
+| `Gemini:MaxOutputTokens` | `8192` | Maximum length of Gemini's reply, in tokens. Read by `GeminiService`. |
 | `GoogleDrive:SharedDriveId` | empty | ID of the Google Workspace shared drive to index. When empty, every folder shared with the service account is indexed (for testing with a personal account). Read by `GoogleDriveService`. |
 
 ## HTTP Pipeline
@@ -32,6 +36,10 @@
 - HTTPS redirection, authorization, and controller routes.
 
 ## Important Notes
+
+## Gemini API Key
+
+The Gemini API key is read from the `GEMINI_API_KEY` environment variable. Create it at https://aistudio.google.com/apikey. It must never be put in `appsettings*.json` or committed. Without it, `POST /api/v1/Ask` fails; the rest of the app keeps working.
 
 ## Google Drive Authentication
 

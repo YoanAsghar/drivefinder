@@ -53,6 +53,12 @@ builder.Services.AddScoped<IDriveSyncService, DriveSyncService>();
 // Register Search Service
 builder.Services.AddScoped<ISearchService, SearchService>();
 
+// Register Gemini client and service.
+// The client reads the API key from the GEMINI_API_KEY environment variable.
+// It is created on first use, so the app can start (and sync Drive) without a key.
+builder.Services.AddSingleton(_ => new Google.GenAI.Client());
+builder.Services.AddScoped<IGeminiService, GeminiService>();
+
 builder.Services.AddControllers();
 
 builder.Services.AddOpenApi();
