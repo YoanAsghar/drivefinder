@@ -1,6 +1,10 @@
 @DriveFinder_HostAddress = http://localhost:5232
 
-GET {{DriveFinder_HostAddress}}/weatherforecast/
-Accept: application/json
+POST {{DriveFinder_HostAddress}}/api/v1/Ask
+Content-Type: application/json
+
+{
+  "question": "What is the budget for 2026?"
+}
 
 ###

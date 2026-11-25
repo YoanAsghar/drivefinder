@@ -1,3 +1,4 @@
+using Anthropic;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.AI;
 using Microsoft.OpenApi;
@@ -52,6 +53,12 @@ builder.Services.AddScoped<IDriveSyncService, DriveSyncService>();
 
 // Register Search Service
 builder.Services.AddScoped<ISearchService, SearchService>();
+
+// Register Claude client and service.
+// The client reads the API key from the ANTHROPIC_API_KEY environment variable.
+// It is created on first use, so the app can start (and sync Drive) without a key.
+builder.Services.AddSingleton(_ => new AnthropicClient());
+builder.Services.AddScoped<IClaudeService, ClaudeService>();
 
 builder.Services.AddControllers();
 

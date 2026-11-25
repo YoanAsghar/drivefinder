@@ -15,6 +15,8 @@
 | `IGoogleDriveService` | Scoped | Reads files and folders from Google Drive. |
 | `IDriveSyncService` | Scoped | Syncs Google Drive with the database. |
 | `ISearchService` | Scoped | Searches indexed documents by meaning. |
+| `AnthropicClient` | Singleton | Anthropic SDK client for Claude. Created on first use, so the app starts without an API key. Reads the key from the `ANTHROPIC_API_KEY` environment variable. |
+| `IClaudeService` | Scoped | Asks Claude to answer a question from the documents found by search. |
 
 ## Configuration
 
@@ -24,6 +26,8 @@
 | `Ollama:Endpoint` | `http://localhost:11434` | Ollama server URL. |
 | `Ollama:Model` | `nomic-embed-text` | Ollama embedding model. |
 | `GoogleDrive:CredentialsPath` | none (required) | Path to the service account JSON key file. Set to `google-credentials.json` in `appsettings.Development.json`. |
+| `Claude:Model` | `claude-opus-5-5` | Claude model used to answer questions. Read by `ClaudeService`. |
+| `Claude:MaxTokens` | `16000` | Maximum length of Claude's reply, in tokens. Read by `ClaudeService`. |
 | `GoogleDrive:SharedDriveId` | empty | ID of the Google Workspace shared drive to index. When empty, every folder shared with the service account is indexed (for testing with a personal account). Read by `GoogleDriveService`. |
 
 ## HTTP Pipeline
@@ -32,6 +36,10 @@
 - HTTPS redirection, authorization, and controller routes.
 
 ## Important Notes
+
+## Claude API Key
+
+The Claude API key is read from the `ANTHROPIC_API_KEY` environment variable. It must never be put in `appsettings*.json` or committed. Without it, `POST /api/v1/Ask` returns `502 Bad Gateway`; the rest of the app keeps working.
 
 ## Google Drive Authentication
 
