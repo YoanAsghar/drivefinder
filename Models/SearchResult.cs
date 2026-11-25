@@ -2,6 +2,8 @@ namespace DriveFinder.Models;
 
 public class SearchResult
 {
+    public Guid DriveFileId { get; set; }
+
     public string FileName { get; set; } = string.Empty;
 
     public string FilePath { get; set; } = string.Empty;

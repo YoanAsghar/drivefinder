@@ -31,7 +31,7 @@ public class AskController : ControllerBase
             return BadRequest(new { error = "Question is required." });
         }
 
-        var documents = await _searchService.SearchAsync(request.Question, cancellationToken);
+        var documents = await _searchService.SearchFullDocumentsAsync(request.Question, cancellationToken);
 
         // Nothing to give Gemini, so there is no need to call it
         if (documents.Count == 0)
@@ -61,7 +61,7 @@ public class AskController : ControllerBase
 
     // Turns the 1-based document indexes from Gemini back into the files they point to.
     // Indexes outside the list are ignored.
-    private static List<AskSource> GetSources(List<int> documentIndexes, List<SearchResult> documents)
+    private static List<AskSource> GetSources(List<int> documentIndexes, List<DocumentSearchResult> documents)
     {
         return documentIndexes
             .Distinct()

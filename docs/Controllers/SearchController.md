@@ -18,6 +18,7 @@ The `SearchController` exposes the search endpoint. It takes a text query and re
 
 | Field | Type | Description |
 |-------|------|-------------|
+| `driveFileId` | `Guid` | Database ID of the file. |
 | `fileName` | `string` | Name of the file. |
 | `filePath` | `string` | Path of the file in Google Drive, for example `/Finance/Budget 2026.pdf`. |
 | `webViewLink` | `string?` | Link to open the file in Google Drive. |

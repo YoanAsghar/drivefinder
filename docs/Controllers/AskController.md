@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The `AskController` exposes the endpoint that answers a question about the content of Google Drive. It finds the most relevant documents with `SearchService`, then asks Gemini to answer using only those documents.
+The `AskController` exposes the endpoint that answers a question about the content of Google Drive. It finds the most relevant documents with `SearchService.SearchFullDocumentsAsync` (full text of each file, not only the best chunk), then asks Gemini to answer using only those documents.
 
 ## Endpoints
 
@@ -34,7 +34,7 @@ When search finds no documents, the endpoint returns `answerFound: false` withou
 
 ## Dependencies
 
-- **ISearchService** — Finds the 3 most relevant documents.
+- **ISearchService** — Finds the 3 most relevant documents, with their full text.
 - **IGeminiService** — Asks Gemini to answer from those documents.
 - **ILogger<AskController>** — Logs Gemini errors.
 

@@ -27,6 +27,19 @@ public class SearchController : ControllerBase
 
         return Ok(results);
     }
+
+    [HttpPost("EntireDoc")]
+    public async Task<ActionResult<List<DocumentSearchResult>>> SearchEntireDocument([FromBody] SearchRequest request, CancellationToken cancellationToken)
+    {
+        if (string.IsNullOrWhiteSpace(request.Query))
+        {
+            return BadRequest(new { error = "Query is required." });
+        }
+
+        var results = await _searchService.SearchFullDocumentsAsync(request.Query, cancellationToken);
+
+        return Ok(results);
+    }
 }
 
 public class SearchRequest

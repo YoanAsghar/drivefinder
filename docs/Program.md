@@ -28,6 +28,7 @@
 | `GoogleDrive:CredentialsPath` | none (required) | Path to the service account JSON key file. Set to `google-credentials.json` in `appsettings.Development.json`. |
 | `Gemini:Model` | `gemini-3.8-flash` | Gemini model used to answer questions. Read by `GeminiService`. |
 | `Gemini:MaxOutputTokens` | `8192` | Maximum length of Gemini's reply, in tokens. Read by `GeminiService`. |
+| `Search:MaxDocumentCharacters` | `100000` | Maximum characters of each document sent to the AI (about 25k tokens). Read by `SearchService`. |
 | `GoogleDrive:SharedDriveId` | empty | ID of the Google Workspace shared drive to index. When empty, every folder shared with the service account is indexed (for testing with a personal account). Read by `GoogleDriveService`. |
 
 ## HTTP Pipeline

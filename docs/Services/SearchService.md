@@ -11,11 +11,13 @@ The `SearchService` finds the indexed documents closest in meaning to a text que
 | Method | Description |
 |--------|-------------|
 | `Task<List<SearchResult>> SearchAsync(string query, CancellationToken cancellationToken = default)` | Returns up to 3 results, best first. Each result is a different file, with its best-matching chunk. |
+| `Task<List<DocumentSearchResult>> SearchFullDocumentsAsync(string query, CancellationToken cancellationToken = default)` | Same files and order as `SearchAsync`, but each result has the full text of the file instead of one chunk. Used by `AskController` so the AI sees whole documents. |
 
 ## Dependencies
 
 - **IEmbeddingsService** — Creates the query embedding with Ollama (`CreateQueryEmbeddingAsync`).
-- **DriveFinderDbContext** — Reads `DriveFileChunk` rows and the `WebViewLink` of their `DriveFile`.
+- **DriveFinderDbContext** — Reads `DriveFileChunk` rows, and the `WebViewLink` and `ContentText` of their `DriveFile`.
+- **IConfiguration** — Reads `Search:MaxDocumentCharacters`.
 - **Pgvector.EntityFrameworkCore** — Provides `CosineDistance`, translated to the pgvector `<=>` operator.
 
 ## Implementation Details
@@ -31,3 +33,13 @@ More chunks than results are read because several of the closest chunks can belo
 |----------|-------|-------------|
 | `MaxResults` | `3` | Number of files returned. |
 | `CandidateChunkCount` | `30` | Number of closest chunks read before keeping one per file. |
+
+## Full Documents (`SearchFullDocumentsAsync`)
+
+1. Runs `SearchAsync` to find the best 3 files, so the ranking is the same.
+2. Reads the full text of those files from `DriveFile.ContentText` in one database query. This is the same text the chunks were cut from (chunks do not overlap), so it is the whole document with no gaps.
+3. Cuts any text longer than `Search:MaxDocumentCharacters` and sets `IsTruncated` to `true`.
+
+| Configuration key | Default | Description |
+|-------------------|---------|-------------|
+| `Search:MaxDocumentCharacters` | `100000` | Maximum characters of each document sent to the AI (about 25k tokens). Keeps requests small enough for the Gemini free tier. |
